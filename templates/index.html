@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>💳 Credit Card Fraud Detection</h1>
+    <p class="subtitle">Professional Machine Learning Web Application</p>
+
+    <form method="POST">
+        <label>Transaction Time (seconds)</label>
+<input type="number" step="any" name="time" required>
+
+<label>Transaction Amount ($)</label>
+<input type="number" step="any" name="amount" required>
+
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Prediction Results</h2>
+        <p><strong>Linear Regression:</strong> {{ result.lr }}</p>
+        <p><strong>Naive Bayes:</strong> {{ result.nb }}</p>
+        <p><strong>SVM:</strong> {{ result.svm }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

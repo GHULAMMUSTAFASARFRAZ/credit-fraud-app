@@ -1,0 +1,4 @@
+credit_card.csv
+*.csv
+venv/
+__pycache__/
